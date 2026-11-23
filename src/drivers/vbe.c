@@ -39,14 +39,14 @@ void put_pixel(uint32_t x, uint32_t y, uint32_t color)
 
 void vbe_draw_rect(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t color)
 {
-    for (uint32_t j = 0; j < height; j++)
-    {
-        for (uint32_t i = 0; i < width; i++)
-        {
-            if(i == 0 || i == width - 1 || j == 0 || j == height - 1)
-                put_pixel(x + i, y + j, color);
-        }
-    }
+    for(uint32_t i = x; i < x + width; i++)
+        put_pixel(i, y, color); // Top edge
+    for(uint32_t i = x; i < x + width; i++)
+        put_pixel(i, y + height - 1, color); // Bottom edge
+    for(uint32_t j = y; j < y + height; j++)
+        put_pixel(x, j, color); // Left edge
+    for(uint32_t j = y; j < y + height; j++)
+        put_pixel(x + width - 1, j, color); // Right edge
 }
 
 void vbe_fill_rect(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t color)
