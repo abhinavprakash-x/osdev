@@ -57,3 +57,20 @@ void vbe_fill_rect(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint
             put_pixel(x + i, y + j, color);
     }
 }
+
+uint32_t vbe_get_width(void)
+{
+    return vbe_info->width;
+}
+
+uint32_t vbe_get_height(void)
+{
+    return vbe_info->height;
+}
+
+void vbe_clear_screen(uint32_t color)
+{
+    uint32_t width = vbe_get_width();
+    uint32_t height = vbe_get_height();
+    vbe_fill_rect(0, 0, width, height, color);
+}

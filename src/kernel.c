@@ -84,10 +84,16 @@ void kmain(void)
     // Enable Interrupts
     __asm__ volatile ("sti");
 
-    vbe_fill_rect(0, 0, 1024, 768, 0xffffff); // Clear screen to white
-    vbe_draw_rect(100, 100, 200, 150, 0xff0000); // Draw a red rectangle
-    vbe_draw_rect(400, 300, 100, 200, 0x00ff00); // Draw a green rectangle
-    vbe_fill_rect(600, 100, 150, 150, 0x0000ff); // Draw a blue rectangle
+    vbe_clear_screen(0x000000); // Clear the screen to black
+    vbe_fill_rect(100, 100, 200, 100, 0xFF0000); // Draw a red rectangle
+    vbe_draw_rect(100, 100, 200, 100, 0x00FF00); // Draw a green border around the rectangle
+
+    task_sleep(5000);
+    vbe_clear_screen(0x0000ff); // Clear the screen to blue
+    task_sleep(5000);
+    vbe_clear_screen(0x00ff00); // Clear the screen to green
+    task_sleep(5000);
+    vbe_clear_screen(0xff0000); // Clear the screen to red
 
     while (1)
     {
