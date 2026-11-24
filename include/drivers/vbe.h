@@ -34,3 +34,5 @@ uint32_t vbe_get_width(void);
 uint32_t vbe_get_height(void);
 
 void vbe_clear_screen(uint32_t color);
+void vbe_print_char(uint32_t x, uint32_t y, char c, uint32_t fg, uint32_t bg);
+void vbe_print_string(uint32_t x, uint32_t y, const char* str, uint32_t fg, uint32_t bg);
