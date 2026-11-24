@@ -84,10 +84,25 @@ void kmain(void)
     // Enable Interrupts
     __asm__ volatile ("sti");
 
-    vbe_fill_rect(0, 0, 1024, 768, 0xffffff); // Clear screen to white
-    vbe_draw_rect(100, 100, 200, 150, 0xff0000); // Draw a red rectangle
-    vbe_draw_rect(400, 300, 100, 200, 0x00ff00); // Draw a green rectangle
-    vbe_fill_rect(600, 100, 150, 150, 0x0000ff); // Draw a blue rectangle
+    vbe_clear_screen(0x000000); // Clear the screen to black
+    vbe_fill_rect(100, 100, 200, 100, 0xFF0000); // Draw a red rectangle
+    vbe_draw_rect(100, 100, 200, 100, 0x00FF00); // Draw a green border around the rectangle
+
+    uint32_t x = 0, y = 300;
+    for(int i = 0; i < 128; i++)
+    {
+        vbe_print_char(x, y, (char)i, 0xFFFFFF, 0x000000); // Print characters in white on black
+        x += 8;
+        if (x + 8 > vbe_get_width())
+        {
+            x = 0;
+            y += 16;   
+        }
+    }
+
+    x = 20;
+    y = 600;
+    vbe_print_string(x, y, "Hello, VBE World!", 0xFFFFFF, 0x000000); // Print a string in white on black
 
     while (1)
     {
