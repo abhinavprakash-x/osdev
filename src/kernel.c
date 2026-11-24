@@ -88,13 +88,6 @@ void kmain(void)
     vbe_fill_rect(100, 100, 200, 100, 0xFF0000); // Draw a red rectangle
     vbe_draw_rect(100, 100, 200, 100, 0x00FF00); // Draw a green border around the rectangle
 
-    task_sleep(5000);
-    vbe_clear_screen(0x0000ff); // Clear the screen to blue
-    task_sleep(5000);
-    vbe_clear_screen(0x00ff00); // Clear the screen to green
-    task_sleep(5000);
-    vbe_clear_screen(0xff0000); // Clear the screen to red
-
     while (1)
     {
         __asm__ volatile ("hlt");
