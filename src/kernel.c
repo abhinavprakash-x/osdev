@@ -91,7 +91,7 @@ void kmain(void)
     uint32_t x = 0, y = 300;
     for(int i = 0; i < 128; i++)
     {
-        vbe_print_char(x, y, (char)i, 0xFFFFFF, 0x000000); // Print characters in white on black
+        vbe_draw_char(x, y, (char)i, 0xFFFFFF, 0x000000); // Print characters in white on black
         x += 8;
         if (x + 8 > vbe_get_width())
         {
@@ -102,7 +102,11 @@ void kmain(void)
 
     x = 20;
     y = 600;
-    vbe_print_string(x, y, "Hello, VBE World!", 0xFFFFFF, 0x000000); // Print a string in white on black
+    vbe_draw_string(x, y, "Hello, VBE World!", 0x00ff00, 0x000000);
+
+    x = 800;
+    y = 600;
+    vbe_draw_string(x, y, "hello \nworld\t!", 0x0000ff, 0x000000);
 
     while (1)
     {

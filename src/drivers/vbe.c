@@ -40,6 +40,8 @@ void put_pixel(uint32_t x, uint32_t y, uint32_t color)
 
 void vbe_draw_rect(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t color)
 {
+    if(height == 0 || width == 0) return; // Avoid drawing if width or height is zero
+
     for(uint32_t i = x; i < x + width; i++)
         put_pixel(i, y, color); // Top edge
     for(uint32_t i = x; i < x + width; i++)
@@ -76,32 +78,71 @@ void vbe_clear_screen(uint32_t color)
     vbe_fill_rect(0, 0, width, height, color);
 }
 
-void vbe_print_char(uint32_t x, uint32_t y, char c, uint32_t fg, uint32_t bg)
+void vbe_draw_char(uint32_t x, uint32_t y, char c, uint32_t fg, uint32_t bg)
 {
+    uint8_t glyph = (uint8_t)c;
+    if (glyph >= 128u) glyph = '?';
+
     for (uint32_t row = 0; row < FONT_HEIGHT; row++)
     {
-        uint8_t row_data = font[(uint8_t)c][row];
+        uint8_t row_data = font[glyph][row];
         for (uint32_t col = 0; col < FONT_WIDTH; col++)
         {
-            uint32_t pixel_color = (row_data & (1 << (7 - col))) ? fg : bg;
+            uint32_t pixel_color = (row_data & (1u << (7u - col))) ? fg : bg;
             put_pixel(x + col, y + row, pixel_color);
         }
     }
 }
 
-void vbe_print_string(uint32_t x, uint32_t y, const char* str, uint32_t fg, uint32_t bg)
+void vbe_draw_string(uint32_t x, uint32_t y, const char* str, uint32_t fg, uint32_t bg)
 {
+    if (str == 0) return;
+
+    uint32_t start_x  = x;
+    uint32_t cur_x    = x;
+    uint32_t cur_y    = y;
+    uint32_t screen_w = vbe_get_width();
+
     while (*str)
     {
-        vbe_print_char(x, y, *str, fg, bg);
-        x += FONT_WIDTH;
+        char c = *str++;
 
-        // Check for line wrap
-        if (x + FONT_WIDTH > vbe_get_width())
+        if (c == '\n')
         {
-            x = 0;
-            y += FONT_HEIGHT;
+            cur_x = start_x;
+            cur_y += FONT_HEIGHT;
+            continue;
         }
-        str++;
+        if (c == '\r')
+        {
+            cur_x = start_x;
+            continue;
+        }
+        if (c == '\t')
+        {
+            uint32_t col    = (cur_x - start_x) / FONT_WIDTH;
+            uint32_t spaces = 4u - (col % 4u);
+
+            for (uint32_t i = 0; i < spaces; i++)
+            {
+                if (cur_x + FONT_WIDTH > screen_w)
+                {
+                    cur_x = start_x;
+                    cur_y += FONT_HEIGHT;
+                }
+                vbe_draw_char(cur_x, cur_y, ' ', fg, bg);
+                cur_x += FONT_WIDTH;
+            }
+            continue;
+        }
+
+        if (cur_x + FONT_WIDTH > screen_w)
+        {
+            cur_x = start_x;
+            cur_y += FONT_HEIGHT;
+        }
+
+        vbe_draw_char(cur_x, cur_y, c, fg, bg);
+        cur_x += FONT_WIDTH;
     }
 }
