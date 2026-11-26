@@ -4,7 +4,6 @@
  * management, and hands control over to the interactive shell.
  */
 
-#include "drivers/vga.h"
 #include "drivers/keyboard.h"
 #include "drivers/pit.h"
 #include "interrupts/idt.h"
@@ -19,6 +18,7 @@
 #include "cpu/tss.h"
 #include "drivers/fs.h"
 #include "drivers/vbe.h"
+#include "gui/console.h"
 
 extern void shell_init(void);
 extern void shell_input(char c);
@@ -67,6 +67,9 @@ void kmain(void)
 
     vbe_init();
     printf("[ OK ] VBE (VESA BIOS Extensions)\n");
+
+    console_init();
+    printf("[ OK ] Console\n");
 
     scheduler_init();
     printf("[ OK ] Scheduler\n");

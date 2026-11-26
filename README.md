@@ -28,7 +28,7 @@ make clean        # Remove build directory
 make rebuild      # Clean and rebuild everything
 ```
 NOTE: The `make debug` target runs QEMU with `-debugcon stdio` and logs all interrupts to `qemu-int.log`.
-Uncomment the `putchar()` function's `outb(0xE9, c);` line in `src/drivers/vga.c`, so the debug output is visible on the terminal.
+Uncomment the `putchar()` function's `outb(0xE9, c);` line in `src/gui/console.c`, so the debug output is visible on the terminal.
 
 ## Project Structure
 

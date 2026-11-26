@@ -5,7 +5,7 @@
  * will migrate this to Ring 3 (User Mode) with system calls.
  */
 
-#include "drivers/vga.h"
+#include "gui/console.h"
 #include "libc/string.h"
 #include "libc/mem.h"
 #include "libc/stdlib.h"
